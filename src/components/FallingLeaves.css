@@ -1,0 +1,284 @@
+/* ==========================================================================
+   SIGNATURE FALLING LEAVES ANIMATION - BOTANICAL HERO
+   ========================================================================== */
+
+.falling-leaves-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 12;
+}
+
+.leaf-item {
+  position: absolute;
+  pointer-events: none;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
+}
+
+.leaf-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Distant background leaves have subtle depth-of-field blur */
+.leaf-item.leaf-distant {
+  filter: blur(1.5px) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+  opacity: 0.45;
+}
+
+/* --------------------------------------------------------------------------
+   LEAF DRIFT 1: Slow horizontal breeze from offscreen left toward center-left
+   -------------------------------------------------------------------------- */
+.leaf-drift-1 {
+  width: 32px;
+  height: 32px;
+  top: 18%;
+  left: -40px;
+  animation: driftLeaf1 16s cubic-bezier(0.25, 0.1, 0.25, 1) infinite;
+}
+
+@keyframes driftLeaf1 {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(-25deg) rotateX(10deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate3d(140px, 140px, 0) rotate(55deg) rotateX(45deg);
+    opacity: 0.95;
+  }
+  85% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(260px, 340px, 0) rotate(135deg) rotateX(75deg);
+    opacity: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   LEAF DRIFT 2: Gently drifting down from top-left corner
+   -------------------------------------------------------------------------- */
+.leaf-drift-2 {
+  width: 30px;
+  height: 30px;
+  top: -35px;
+  left: 6%;
+  animation: driftLeaf2 18s cubic-bezier(0.33, 1, 0.68, 1) infinite;
+  animation-delay: 2.8s;
+}
+
+@keyframes driftLeaf2 {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(15deg) rotateY(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.85;
+  }
+  45% {
+    transform: translate3d(55px, 240px, 0) rotate(90deg) rotateY(55deg);
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate3d(110px, 580px, 0) rotate(175deg) rotateY(90deg);
+    opacity: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   LEAF DRIFT 3: Small distant canopy leaf floating in upper background
+   -------------------------------------------------------------------------- */
+.leaf-drift-3 {
+  width: 20px;
+  height: 20px;
+  top: 10%;
+  left: 18%;
+  animation: driftLeaf3 22s linear infinite;
+  animation-delay: 6s;
+}
+
+@keyframes driftLeaf3 {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.45;
+  }
+  75% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translate3d(180px, 120px, 0) rotate(120deg);
+    opacity: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   LEAF DRIFT 4: Drifts down from top-right corner near window perimeter
+   -------------------------------------------------------------------------- */
+.leaf-drift-4 {
+  width: 30px;
+  height: 30px;
+  top: -30px;
+  right: 12%;
+  animation: driftLeaf4 19s cubic-bezier(0.25, 0.1, 0.25, 1) infinite;
+  animation-delay: 1.2s;
+}
+
+@keyframes driftLeaf4 {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(-10deg) rotateX(15deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate3d(-60px, 260px, 0) rotate(70deg) rotateX(60deg);
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate3d(-105px, 590px, 0) rotate(155deg) rotateX(100deg);
+    opacity: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   LEAF DRIFT 5: Gently enters from mid-left edge towards lower left
+   -------------------------------------------------------------------------- */
+.leaf-drift-5 {
+  width: 26px;
+  height: 26px;
+  top: 55%;
+  left: -30px;
+  animation: driftLeaf5 15s ease-in-out infinite;
+  animation-delay: 7.5s;
+}
+
+@keyframes driftLeaf5 {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(-40deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  60% {
+    transform: translate3d(120px, 140px, 0) rotate(45deg);
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate3d(210px, 300px, 0) rotate(120deg);
+    opacity: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   LEAF DRIFT 6: Distant leaf near upper-right canopy
+   -------------------------------------------------------------------------- */
+.leaf-drift-6 {
+  width: 22px;
+  height: 22px;
+  top: 14%;
+  right: 25%;
+  animation: driftLeaf6 25s linear infinite;
+  animation-delay: 9s;
+}
+
+@keyframes driftLeaf6 {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(10deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.45;
+  }
+  80% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translate3d(-140px, 160px, 0) rotate(-110deg);
+    opacity: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   LEAF DRIFT 7: Drifts down far right perimeter past desk lamp
+   -------------------------------------------------------------------------- */
+.leaf-drift-7 {
+  width: 28px;
+  height: 28px;
+  top: 25%;
+  right: -25px;
+  animation: driftLeaf7 20s cubic-bezier(0.33, 1, 0.68, 1) infinite;
+  animation-delay: 4.2s;
+}
+
+@keyframes driftLeaf7 {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(20deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(-75px, 220px, 0) rotate(-65deg);
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate3d(-130px, 490px, 0) rotate(-140deg);
+    opacity: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE ADJUSTMENTS & ACCESSIBILITY
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .leaf-item {
+    transform: scale(0.85);
+  }
+  .leaf-drift-1 {
+    display: none; /* keep clean on narrow screens */
+  }
+}
+
+@media (max-width: 600px) {
+  .leaf-drift-3,
+  .leaf-drift-5,
+  .leaf-drift-6 {
+    display: none;
+  }
+}
+
+/* Accessibility: Respect Reduced Motion Preference */
+@media (prefers-reduced-motion: reduce) {
+  .falling-leaves-container {
+    display: none !important;
+  }
+  .leaf-item {
+    animation: none !important;
+    display: none !important;
+  }
+}
+

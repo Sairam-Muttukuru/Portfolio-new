@@ -1,0 +1,87 @@
+# Dependencies & Package Caches
+node_modules/
+.pnp
+.pnp.*
+
+# Build Outputs & Caches
+dist/
+dist-ssr/
+.vite/
+.eslintcache
+*.tsbuildinfo
+
+# Logs & Debug Output
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Environment & Local Secrets
+.env
+.env.*
+!.env.example
+*.local
+
+# Editor & IDE Directories
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# OS Generated Junk
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# Temporary / Scratch PowerShell Asset Scripts
+*.ps1
+
+# Unused / Intermediate / Duplicate Public Scratch Assets
+public/Project-Videos/
+public/projects-videos/examhub-video.mp4
+public/projects-videos/foodieexpress-video.mp4
+public/work-process/
+public/*_inspect.jpg
+public/*reference*.jpg
+public/full_*.png
+public/test_*.jpg
+public/test_*.png
+public/about_border_inspect.jpg
+public/about_ref_left.jpg
+public/about_target_reference.jpg
+public/hd_stage_*
+public/workflow_stage_*
+public/process_*
+public/hero_sairam_hd.jpg
+public/hero_sairam_portrait.png
+public/laptop_left_edge.jpg
+public/macbook_left_clean.jpg
+public/mockup_card_*
+public/project_card_*
+public/project_mockup_*
+public/project_showcase_*
+public/project_slide_*
+public/project_thumb_*
+public/real_projects_doodle*
+public/sai_*
+public/sairam_*
+public/target_*
+public/thumb_v*
+public/showcase_connectx_ultra.jpg
+public/showcase_rentease_ultra.jpg
+public/showcase_laptop_phone_clean.png
+public/skills_bg.jpg
+public/slide_thumb_*
+public/white_studio_waves_bg.jpg
+public/workstation_cloud_deploy.jpg
+public/workstation_database_arch.jpg
+public/Technical-skills-clean/postgres_head.png
+public/Technical-skills-clean/springboot_leaf.png
