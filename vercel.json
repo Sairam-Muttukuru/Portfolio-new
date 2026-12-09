@@ -1,5 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/contact.js": {
+      "maxDuration": 15
+    }
+  },
   "rewrites": [
     {
       "source": "/((?!api/|assets/|favicon\\.(?:png|svg)|Resume/|Projects/|projects-videos/|Technical-skills-clean/).*)",

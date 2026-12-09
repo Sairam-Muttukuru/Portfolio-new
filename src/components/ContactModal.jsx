@@ -44,6 +44,24 @@ export default function ContactModal({ isOpen, onClose }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault()
+
+    const trimmedName = form.name.trim()
+    const trimmedEmail = form.email.trim()
+    const trimmedSubject = form.subject.trim()
+    const trimmedMessage = form.message.trim()
+
+    if (!trimmedName || !trimmedEmail || !trimmedSubject || !trimmedMessage) {
+      setErrorMsg('Please fill in your Name, Email, Subject, and Message before sending.')
+      setStatus('error')
+      return
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      setErrorMsg('Please enter a valid email address.')
+      setStatus('error')
+      return
+    }
+
     setStatus('sending')
     setErrorMsg('')
 
@@ -51,7 +69,13 @@ export default function ContactModal({ isOpen, onClose }) {
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form)
+        body: JSON.stringify({
+          ...form,
+          name: trimmedName,
+          email: trimmedEmail,
+          subject: trimmedSubject,
+          message: trimmedMessage
+        })
       })
 
       const data = await response.json().catch(() => ({}))
@@ -147,7 +171,7 @@ export default function ContactModal({ isOpen, onClose }) {
                 </div>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="contact-form">
+              <form onSubmit={handleSubmit} noValidate className="contact-form">
                 <div className="form-grid-2">
                   <div className="form-group">
                     <label htmlFor="cf-name" className="form-label">
@@ -161,6 +185,8 @@ export default function ContactModal({ isOpen, onClose }) {
                       value={form.name}
                       onChange={(e) => setForm({ ...form, name: e.target.value })}
                       className="form-input"
+                      data-gramm="false"
+                      data-enable-grammarly="false"
                     />
                   </div>
 
@@ -176,6 +202,8 @@ export default function ContactModal({ isOpen, onClose }) {
                       value={form.email}
                       onChange={(e) => setForm({ ...form, email: e.target.value })}
                       className="form-input"
+                      data-gramm="false"
+                      data-enable-grammarly="false"
                     />
                   </div>
                 </div>
@@ -192,6 +220,8 @@ export default function ContactModal({ isOpen, onClose }) {
                     value={form.subject}
                     onChange={(e) => setForm({ ...form, subject: e.target.value })}
                     className="form-input"
+                    data-gramm="false"
+                    data-enable-grammarly="false"
                   />
                 </div>
 
@@ -222,6 +252,9 @@ export default function ContactModal({ isOpen, onClose }) {
                     value={form.message}
                     onChange={(e) => setForm({ ...form, message: e.target.value })}
                     className="form-textarea"
+                    data-gramm="false"
+                    data-gramm_editor="false"
+                    data-enable-grammarly="false"
                   />
                 </div>
 

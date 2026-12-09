@@ -1,5 +1,9 @@
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import react from '@vitejs/plugin-react'
 import { defineConfig, loadEnv } from 'vite'
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
 function localApiPlugin() {
   return {
@@ -7,9 +11,9 @@ function localApiPlugin() {
     configureServer(server) {
       server.middlewares.use('/api/contact', async (req, res, next) => {
         try {
-          const env = loadEnv('development', process.cwd(), '')
+          const env = loadEnv('development', __dirname, '')
           for (const [key, val] of Object.entries(env)) {
-            if (!process.env[key]) {
+            if (val !== undefined && val !== '') {
               process.env[key] = val
             }
           }
