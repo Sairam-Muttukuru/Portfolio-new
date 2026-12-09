@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { createPortal } from 'react-dom'
 import { motion, AnimatePresence } from 'motion/react'
 import './FeaturedProjects.css'
 
@@ -25,8 +26,8 @@ export default function FeaturedProjects() {
       tags: ['All', 'Full-Stack', 'Backend'],
       showcaseImage: '/Projects/Rentease/Images-rentease/cover-main-image.png',
       videoSrc: '/projects-videos/Rentease-video.mp4',
-      liveUrl: 'https://github.com/sairammuttukuru',
-      githubUrl: 'https://github.com/sairammuttukuru',
+      liveUrl: 'https://github.com/Sairam-Muttukuru',
+      githubUrl: 'https://github.com/Sairam-Muttukuru',
       duration: '3 Months',
       role: 'Full-Stack Architect',
       techStack: [
@@ -270,8 +271,8 @@ export default function FeaturedProjects() {
       tags: ['All', 'Full-Stack', 'Frontend'],
       showcaseImage: '/showcase_foodaura_ultra.jpg',
       videoSrc: '/projects-videos/FoodAura - video.mp4',
-      liveUrl: 'https://github.com/sairammuttukuru',
-      githubUrl: 'https://github.com/sairammuttukuru',
+      liveUrl: 'https://github.com/Sairam-Muttukuru',
+      githubUrl: 'https://github.com/Sairam-Muttukuru',
       duration: '2.5 Months',
       role: 'Full-Stack Developer',
       techStack: [
@@ -438,8 +439,8 @@ export default function FeaturedProjects() {
       tags: ['All', 'Full-Stack', 'Backend'],
       showcaseImage: '/Projects/ConnectX/connectX-cover-image.png',
       videoSrc: '/projects-videos/ConnectX - video.mp4',
-      liveUrl: 'https://github.com/sairammuttukuru',
-      githubUrl: 'https://github.com/sairammuttukuru',
+      liveUrl: 'https://github.com/Sairam-Muttukuru',
+      githubUrl: 'https://github.com/Sairam-Muttukuru',
       duration: '3 Months',
       role: 'Backend & Real-Time Lead',
       techStack: [
@@ -637,11 +638,27 @@ export default function FeaturedProjects() {
 
   useEffect(() => {
     if (!modalProject) return
+    const prevHtmlOverflow = document.documentElement.style.overflow
+    const prevBodyOverflow = document.body.style.overflow
+    const prevBodyPadding = document.body.style.paddingRight
+    const scrollbarW = window.innerWidth - document.documentElement.clientWidth
+
+    document.documentElement.style.overflow = 'hidden'
+    document.body.style.overflow = 'hidden'
+    if (scrollbarW > 0) {
+      document.body.style.paddingRight = `${scrollbarW}px`
+    }
+
     const handleKey = (e) => {
       if (e.key === 'Escape') setModalProject(null)
     }
     window.addEventListener('keydown', handleKey)
-    return () => window.removeEventListener('keydown', handleKey)
+    return () => {
+      window.removeEventListener('keydown', handleKey)
+      document.documentElement.style.overflow = prevHtmlOverflow
+      document.body.style.overflow = prevBodyOverflow
+      document.body.style.paddingRight = prevBodyPadding
+    }
   }, [modalProject])
 
   const renderTechIcon = (tech) => {
@@ -947,11 +964,13 @@ export default function FeaturedProjects() {
         )}
 
         {/* ====================================================================
-            3. CASE STUDY MODAL
+            3. CASE STUDY MODAL (Portaled to document.body above all stacking contexts)
             ==================================================================== */}
-        <AnimatePresence>
-          {modalProject && (
-            <div className="project-modal-overlay" onClick={() => setModalProject(null)}>
+        {typeof document !== 'undefined' &&
+          createPortal(
+            <AnimatePresence>
+              {modalProject && (
+                <div className="project-modal-overlay" onClick={() => setModalProject(null)}>
               <motion.div
                 className="project-modal-dialog"
                 initial={{ opacity: 0, scale: 0.95, y: 18 }}
@@ -1315,8 +1334,10 @@ export default function FeaturedProjects() {
                 </div>
               </motion.div>
             </div>
+              )}
+            </AnimatePresence>,
+            document.body
           )}
-        </AnimatePresence>
       </div>
     </section>
   )

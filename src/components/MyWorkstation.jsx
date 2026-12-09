@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { createPortal } from 'react-dom'
 import { motion, AnimatePresence } from 'motion/react'
 import { Maximize2, X, ChevronLeft, ChevronRight } from 'lucide-react'
 import './MyWorkstation.css'
@@ -48,6 +49,17 @@ export default function MyWorkstation() {
   useEffect(() => {
     if (lightboxIdx === null) return
 
+    const prevHtmlOverflow = document.documentElement.style.overflow
+    const prevBodyOverflow = document.body.style.overflow
+    const prevBodyPadding = document.body.style.paddingRight
+    const scrollbarW = window.innerWidth - document.documentElement.clientWidth
+
+    document.documentElement.style.overflow = 'hidden'
+    document.body.style.overflow = 'hidden'
+    if (scrollbarW > 0) {
+      document.body.style.paddingRight = `${scrollbarW}px`
+    }
+
     const onKeyDown = (e) => {
       if (e.key === 'Escape') {
         setLightboxIdx(null)
@@ -59,7 +71,12 @@ export default function MyWorkstation() {
     }
 
     window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
+    return () => {
+      window.removeEventListener('keydown', onKeyDown)
+      document.documentElement.style.overflow = prevHtmlOverflow
+      document.body.style.overflow = prevBodyOverflow
+      document.body.style.paddingRight = prevBodyPadding
+    }
   }, [lightboxIdx, workstations.length])
 
   const handleCardMouseMove = (e) => {
@@ -193,8 +210,10 @@ export default function MyWorkstation() {
       </div>
 
       {/* Fullscreen Visual Inspector Lightbox */}
-      <AnimatePresence>
-        {lightboxIdx !== null && (
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {lightboxIdx !== null && (
           <motion.div
             className="ws-lightbox-backdrop"
             initial={{ opacity: 0 }}
@@ -262,8 +281,10 @@ export default function MyWorkstation() {
               </div>
             </motion.div>
           </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
     </section>
   )
 }

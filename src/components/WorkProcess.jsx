@@ -1,9 +1,35 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+import { createPortal } from 'react-dom'
 import { motion, AnimatePresence } from 'motion/react'
 import './WorkProcess.css'
 
 export default function WorkProcess() {
   const [selectedModalStep, setSelectedModalStep] = useState(null)
+
+  useEffect(() => {
+    if (!selectedModalStep) return
+    const prevHtmlOverflow = document.documentElement.style.overflow
+    const prevBodyOverflow = document.body.style.overflow
+    const prevBodyPadding = document.body.style.paddingRight
+    const scrollbarW = window.innerWidth - document.documentElement.clientWidth
+
+    document.documentElement.style.overflow = 'hidden'
+    document.body.style.overflow = 'hidden'
+    if (scrollbarW > 0) {
+      document.body.style.paddingRight = `${scrollbarW}px`
+    }
+
+    const handleKey = (e) => {
+      if (e.key === 'Escape') setSelectedModalStep(null)
+    }
+    window.addEventListener('keydown', handleKey)
+    return () => {
+      window.removeEventListener('keydown', handleKey)
+      document.documentElement.style.overflow = prevHtmlOverflow
+      document.body.style.overflow = prevBodyOverflow
+      document.body.style.paddingRight = prevBodyPadding
+    }
+  }, [selectedModalStep])
 
   const steps = [
     {
@@ -301,10 +327,12 @@ export default function WorkProcess() {
       </div>
 
       {/* ==================================================================
-          4. DETAILED BREAKDOWN MODAL (Opens on Card Click)
+          4. DETAILED BREAKDOWN MODAL (Portaled above all stacking contexts)
           ================================================================== */}
-      <AnimatePresence>
-        {selectedModalStep && (
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {selectedModalStep && (
           <motion.div
             className="workflow-modal-overlay"
             initial={{ opacity: 0 }}
@@ -369,8 +397,10 @@ export default function WorkProcess() {
               </div>
             </motion.div>
           </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
     </section>
   )
 }

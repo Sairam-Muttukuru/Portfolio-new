@@ -663,14 +663,15 @@
 .project-modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(2, 6, 23, 0.86);
+  background: rgba(2, 6, 23, 0.88);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  z-index: 2000;
+  z-index: 20000;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 24px;
+  overscroll-behavior: contain;
 }
 
 .project-modal-dialog {
@@ -778,6 +779,7 @@
 .project-modal-body {
   padding: 22px 26px;
   overflow-y: auto;
+  overscroll-behavior: contain;
   flex: 1;
 }
 

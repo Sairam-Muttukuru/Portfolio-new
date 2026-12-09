@@ -1,11 +1,18 @@
 import nodemailer from 'nodemailer'
 import {
-  HERO_INQUIRY_PNG_B64,
+  BRAND_S_LOGO_B64,
+  HERO_CONNECT_DEV_B64,
   HERO_CONFIRM_PNG_B64,
-  AVATAR_USER_PNG_B64
+  BADGE_USER_B64,
+  SHIELD_CHECK_B64,
+  SOCIAL_GITHUB_B64,
+  SOCIAL_LINKEDIN_B64,
+  SOCIAL_WEB_B64
 } from './emailAssets.js'
 
 const OWNER_EMAIL_DEFAULT = 'sairammuttukuru@gmail.com'
+const GITHUB_URL = 'https://github.com/Sairam-Muttukuru'
+const LINKEDIN_URL = 'https://www.linkedin.com/in/sairammuttukuru'
 
 function escapeHtml(value = '') {
   return String(value)
@@ -14,25 +21,6 @@ function escapeHtml(value = '') {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;')
-}
-
-function formatIstTimestamp(date = new Date()) {
-  try {
-    const parts = new Intl.DateTimeFormat('en-GB', {
-      timeZone: 'Asia/Kolkata',
-      day: '2-digit',
-      month: 'short',
-      year: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit',
-      hour12: true
-    }).formatToParts(date)
-
-    const get = (t) => parts.find((p) => p.type === t)?.value || ''
-    return `${get('day')} ${get('month')} ${get('year')} • ${get('hour')}:${get('minute')} ${get('dayPeriod').toUpperCase()}`
-  } catch {
-    return date.toUTCString()
-  }
 }
 
 function sendJson(res, statusCode, payload) {
@@ -68,14 +56,37 @@ async function readJsonBody(req) {
   })
 }
 
-function buildOwnerInquiryHtml({ name, email, subject, projectType, message, portfolioUrl, receivedAt }) {
+function buildSocialRowHtml(portfolioUrl) {
+  const safeUrl = escapeHtml(portfolioUrl)
+  return `<table role="presentation" cellspacing="0" cellpadding="0" align="center">
+    <tr>
+      <td style="padding:0 6px;">
+        <a href="${GITHUB_URL}" target="_blank" rel="noreferrer" style="text-decoration:none;display:inline-block;">
+          <img src="cid:social-github" alt="GitHub" width="34" height="34" style="width:34px;height:34px;display:block;border:0;border-radius:50%;" />
+        </a>
+      </td>
+      <td style="padding:0 6px;">
+        <a href="${LINKEDIN_URL}" target="_blank" rel="noreferrer" style="text-decoration:none;display:inline-block;">
+          <img src="cid:social-linkedin" alt="LinkedIn" width="34" height="34" style="width:34px;height:34px;display:block;border:0;border-radius:50%;" />
+        </a>
+      </td>
+      <td style="padding:0 6px;">
+        <a href="${safeUrl}" target="_blank" rel="noreferrer" style="text-decoration:none;display:inline-block;">
+          <img src="cid:social-web" alt="Portfolio" width="34" height="34" style="width:34px;height:34px;display:block;border:0;border-radius:50%;" />
+        </a>
+      </td>
+    </tr>
+  </table>`
+}
+
+function buildOwnerInquiryHtml({ name, email, subject, projectType, message, portfolioUrl }) {
   const safeName = escapeHtml(name)
   const safeEmail = escapeHtml(email)
   const safeSubject = escapeHtml(subject)
   const safeProjectType = escapeHtml(projectType)
   const safeMessage = escapeHtml(message).replace(/\n/g, '<br />')
   const safeUrl = escapeHtml(portfolioUrl)
-  const displayDomain = safeUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')
+  const cleanUrl = safeUrl.replace(/\/$/, '')
   const replyHref = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(`Re: ${subject}`)}`
 
   return `<!doctype html>
@@ -83,227 +94,190 @@ function buildOwnerInquiryHtml({ name, email, subject, projectType, message, por
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>New Portfolio Inquiry — SairamDev</title>
+  <title>New Connection Request — Sairam.dev</title>
 </head>
-<body style="margin:0;padding:0;background-color:#ede9fe;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#111827;">
-  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#ede9fe;background-image:linear-gradient(160deg,#ede9fe 0%,#f5f3ff 50%,#e0e7ff 100%);padding:26px 12px;">
+<body style="margin:0;padding:0;background-color:#edeef7;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#111827;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#edeef7;padding:26px 12px;">
     <tr>
       <td align="center">
-        <table role="presentation" width="620" cellspacing="0" cellpadding="0" style="max-width:620px;width:100%;background-color:#faf8ff;border-radius:22px;overflow:hidden;border:1px solid #ddd6fe;box-shadow:0 20px 48px rgba(76,29,149,0.14);">
+        <table role="presentation" width="600" cellspacing="0" cellpadding="0" style="max-width:600px;width:100%;background-color:#ffffff;border-radius:22px;overflow:hidden;border:1px solid #e2e8f0;box-shadow:0 18px 46px rgba(79,70,229,0.1);">
 
-          <!-- 1. TOP DARK OBSIDIAN HEADER BAR -->
+          <!-- 1. CLEAN WHITE TOP HEADER -->
           <tr>
-            <td style="padding:16px 26px;background:linear-gradient(115deg,#090b14 0%,#161032 65%,#22114a 100%);border-bottom:2px solid #7c3aed;">
+            <td style="padding:22px 28px 10px;background-color:#ffffff;">
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
                 <tr>
                   <td align="left" style="vertical-align:middle;">
                     <table role="presentation" cellspacing="0" cellpadding="0">
                       <tr>
-                        <td style="padding-right:10px;vertical-align:middle;font-family:Consolas,monospace;font-size:21px;font-weight:800;color:#8b5cf6;">
-                          &lt;/&gt;
+                        <td style="padding-right:10px;vertical-align:middle;">
+                          <img src="cid:brand-s-logo" alt="Sairam.dev Logo" width="36" height="36" style="width:36px;height:36px;display:block;border:0;" />
                         </td>
                         <td style="vertical-align:middle;">
-                          <div style="font-size:18px;font-weight:800;color:#ffffff;letter-spacing:-0.02em;line-height:1.1;">
-                            Sairam<span style="color:#a78bfa;">Dev</span>
+                          <div style="font-size:19px;font-weight:800;color:#0f172a;letter-spacing:-0.02em;line-height:1.15;">
+                            Sairam<span style="color:#4f46e5;">.dev</span>
                           </div>
-                          <div style="font-size:11px;color:#cbd5e1;margin-top:2px;">Full-Stack Developer</div>
+                          <div style="font-size:11px;color:#64748b;font-weight:500;margin-top:2px;">
+                            Build &bull; Code &bull; Innovate
+                          </div>
                         </td>
                       </tr>
                     </table>
                   </td>
-                  <td align="right" style="vertical-align:middle;">
-                    <span style="display:inline-block;padding:6px 14px;border-radius:999px;background-color:rgba(15,23,42,0.88);border:1px solid rgba(167,139,250,0.45);color:#f8fafc;font-size:12px;font-weight:700;">
-                      <span style="color:#22c55e;font-size:13px;vertical-align:middle;">&#9679;</span>&nbsp; New Inquiry
-                    </span>
+                  <td align="right" style="vertical-align:middle;font-size:12px;font-weight:600;color:#475569;">
+                    <a href="${cleanUrl}" style="color:#475569;text-decoration:none;">Portfolio</a>
+                    <span style="color:#cbd5e1;padding:0 5px;">&bull;</span>
+                    <a href="${cleanUrl}/#projects" style="color:#475569;text-decoration:none;">Projects</a>
+                    <span style="color:#cbd5e1;padding:0 5px;">&bull;</span>
+                    <a href="${cleanUrl}/#contact" style="color:#4f46e5;text-decoration:none;">Connect</a>
                   </td>
                 </tr>
               </table>
             </td>
           </tr>
 
-          <!-- 2. HERO BANNER WITH EMBEDDED ILLUSTRATION -->
+          <!-- 2. HERO BANNER ("Hey Sairam! Someone wants to connect with you!" + Dev Illustration) -->
           <tr>
-            <td style="padding:26px 26px 18px;background:radial-gradient(circle at 82% 35%,rgba(196,181,253,0.34) 0%,rgba(250,248,255,0) 65%);">
+            <td style="padding:18px 28px 20px;background:radial-gradient(circle at 80% 45%,rgba(221,214,254,0.34) 0%,rgba(255,255,255,0) 68%);">
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
                 <tr>
-                  <td align="left" style="vertical-align:middle;width:58%;padding-right:10px;">
-                    <span style="display:inline-block;padding:5px 12px;border-radius:999px;background-color:#ede9fe;border:1px solid #ddd6fe;color:#5b21b6;font-size:11.5px;font-weight:700;margin-bottom:12px;">
-                      &#10022;&nbsp; New Project Inquiry
+                  <td align="left" style="vertical-align:middle;width:58%;padding-right:8px;">
+                    <span style="display:inline-block;padding:5px 12px;border-radius:999px;background-color:#ede9fe;border:1px solid #ddd6fe;color:#5b21b6;font-size:11.5px;font-weight:700;margin-bottom:14px;">
+                      &#9993;&nbsp; New Connection Request
                     </span>
-                    <h1 style="margin:0 0 10px;font-size:27px;line-height:1.18;font-weight:800;color:#0f172a;letter-spacing:-0.025em;">
-                      Someone wants to <span style="color:#7c3aed;">connect</span> with you!
+                    <h1 style="margin:0 0 6px;font-size:28px;line-height:1.15;font-weight:800;color:#0f172a;letter-spacing:-0.025em;">
+                      Hey Sairam! &#128075;
                     </h1>
-                    <p style="margin:0 0 10px;font-size:13.5px;line-height:1.55;color:#475569;">
-                      You&apos;ve received a new message directly through your portfolio contact form.
+                    <h2 style="margin:0 0 12px;font-size:24px;line-height:1.22;font-weight:800;color:#0f172a;letter-spacing:-0.02em;">
+                      Someone wants to <span style="color:#7c3aed;border-bottom:3px solid #a78bfa;padding-bottom:1px;">connect</span> with you!
+                    </h2>
+                    <p style="margin:0;font-size:13.5px;line-height:1.58;color:#475569;">
+                      A new message has been received through your portfolio website.
                     </p>
-                    <div style="width:110px;height:3px;border-radius:99px;background:linear-gradient(90deg,#7c3aed 0%,#c4b5fd 100%);"></div>
                   </td>
                   <td align="right" style="vertical-align:middle;width:42%;">
-                    <img src="cid:hero-inquiry" alt="Portfolio Inquiry Illustration" width="220" style="width:220px;max-width:100%;height:auto;display:block;border:0;" />
+                    <img src="cid:hero-connect-dev" alt="Developer Connection Illustration" width="225" style="width:225px;max-width:100%;height:auto;display:block;border:0;" />
                   </td>
                 </tr>
               </table>
             </td>
           </tr>
 
-          <!-- 3. INQUIRY DETAILS CARD -->
+          <!-- 3. MESSAGE DETAILS CARD -->
           <tr>
-            <td style="padding:0 24px 16px;">
-              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#ffffff;border:1px solid #e9d5ff;border-radius:16px;box-shadow:0 6px 20px rgba(109,40,217,0.06);">
-                <!-- Card Header Bar -->
+            <td style="padding:0 26px 20px;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#fcfbff;border:1px solid #e2e8f0;border-radius:16px;padding:20px 22px;box-shadow:0 6px 22px rgba(15,23,42,0.04);">
+                <!-- Header -->
                 <tr>
-                  <td style="padding:14px 18px 12px;border-bottom:1px solid #f1f5f9;">
-                    <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
-                      <tr>
-                        <td align="left" style="vertical-align:middle;">
-                          <span style="display:inline-block;padding:5px 13px;border-radius:999px;background-color:#f3e8ff;color:#4c1d95;font-size:13px;font-weight:800;">
-                            &#128100;&nbsp; Inquiry Details
-                          </span>
-                        </td>
-                        <td align="right" style="vertical-align:middle;font-size:11.5px;color:#475569;font-weight:600;">
-                          &#128197;&nbsp; Received on: <span style="color:#1e293b;">${escapeHtml(receivedAt)}</span>
-                        </td>
-                      </tr>
-                    </table>
-                  </td>
-                </tr>
-
-                <!-- Card Split Content -->
-                <tr>
-                  <td style="padding:16px 18px 18px;">
-                    <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
-                      <tr>
-                        <!-- Left Sender Column -->
-                        <td style="width:48%;vertical-align:middle;padding-right:14px;border-right:1px solid #e2e8f0;">
-                          <table role="presentation" cellspacing="0" cellpadding="0">
-                            <tr>
-                              <td style="padding-right:12px;vertical-align:middle;">
-                                <img src="cid:avatar-user" alt="Sender Avatar" width="52" height="52" style="width:52px;height:52px;border-radius:50%;display:block;border:0;" />
-                              </td>
-                              <td style="vertical-align:middle;">
-                                <div style="font-size:15px;font-weight:800;color:#0f172a;line-height:1.25;">${safeName}</div>
-                                <div style="margin-top:4px;font-size:12.5px;color:#5b21b6;font-weight:600;word-break:break-word;">
-                                  &#9993;&nbsp; <a href="mailto:${safeEmail}" style="color:#5b21b6;text-decoration:underline;">${safeEmail}</a>
-                                </div>
-                              </td>
-                            </tr>
-                          </table>
-                        </td>
-
-                        <!-- Right Metadata Column -->
-                        <td style="width:52%;vertical-align:middle;padding-left:16px;">
-                          <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
-                            <tr>
-                              <td style="padding:3px 0;font-size:12.5px;font-weight:700;color:#475569;width:96px;vertical-align:top;">
-                                &#128188;&nbsp; Subject
-                              </td>
-                              <td style="padding:3px 0;font-size:13px;font-weight:700;color:#0f172a;vertical-align:top;">
-                                :&nbsp; ${safeSubject}
-                              </td>
-                            </tr>
-                            <tr>
-                              <td style="padding:6px 0 0;font-size:12.5px;font-weight:700;color:#475569;width:96px;vertical-align:top;">
-                                &#128218;&nbsp; Project Type
-                              </td>
-                              <td style="padding:6px 0 0;font-size:12.5px;font-weight:700;color:#6d28d9;vertical-align:top;">
-                                :&nbsp; ${safeProjectType}
-                              </td>
-                            </tr>
-                          </table>
-                        </td>
-                      </tr>
-                    </table>
-                  </td>
-                </tr>
-              </table>
-            </td>
-          </tr>
-
-          <!-- 4. MESSAGE CARD -->
-          <tr>
-            <td style="padding:0 24px 20px;">
-              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#ffffff;border:1px solid #e9d5ff;border-radius:16px;box-shadow:0 6px 20px rgba(109,40,217,0.06);">
-                <tr>
-                  <td style="padding:14px 18px 10px;">
-                    <span style="display:inline-block;padding:5px 13px;border-radius:999px;background-color:#f3e8ff;color:#4c1d95;font-size:13px;font-weight:800;">
-                      &#128172;&nbsp; Message
-                    </span>
-                  </td>
-                </tr>
-                <tr>
-                  <td style="padding:0 18px 18px;">
-                    <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
-                      <tr>
-                        <td style="width:74%;vertical-align:middle;background-color:#f6f4ff;border:1px solid #ede9fe;border-radius:12px;padding:14px 16px;">
-                          <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
-                            <tr>
-                              <td style="width:24px;vertical-align:top;font-size:22px;line-height:1;font-weight:800;color:#a78bfa;">&ldquo;</td>
-                              <td style="font-size:13.5px;line-height:1.6;color:#1e293b;">${safeMessage}</td>
-                            </tr>
-                          </table>
-                        </td>
-                        <td align="center" style="width:26%;vertical-align:middle;padding-left:12px;">
-                          <div style="font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:700;font-size:15px;line-height:1.25;color:#5b21b6;transform:rotate(-5deg);">
-                            Let&apos;s<br/>Build Something<br/>Amazing!
-                          </div>
-                        </td>
-                      </tr>
-                    </table>
-                  </td>
-                </tr>
-              </table>
-            </td>
-          </tr>
-
-          <!-- 5. REPLY CTA BUTTON & NOTE -->
-          <tr>
-            <td align="center" style="padding:0 24px 22px;">
-              <a href="${replyHref}" style="display:inline-block;padding:13px 32px;border-radius:999px;background:linear-gradient(135deg,#7c3aed 0%,#4f46e5 100%);color:#ffffff;font-size:14px;font-weight:800;text-decoration:none;box-shadow:0 10px 24px rgba(109,40,217,0.34);">
-                &#8617;&nbsp; Reply to this Inquiry
-              </a>
-              <div style="margin-top:12px;font-size:12px;color:#475569;">
-                &#9432;&nbsp; This inquiry was received from your portfolio contact form.
-              </div>
-            </td>
-          </tr>
-
-          <!-- 6. DARK OBSIDIAN FOOTER PILL BANNER -->
-          <tr>
-            <td style="padding:0 18px 14px;">
-              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:linear-gradient(115deg,#090b14 0%,#161032 65%,#22114a 100%);border-radius:14px;padding:14px 20px;">
-                <tr>
-                  <td align="left" style="vertical-align:middle;width:36%;">
+                  <td style="padding-bottom:14px;">
                     <table role="presentation" cellspacing="0" cellpadding="0">
                       <tr>
-                        <td style="padding-right:8px;vertical-align:middle;font-family:Consolas,monospace;font-size:17px;font-weight:800;color:#8b5cf6;">
-                          &lt;/&gt;
+                        <td style="padding-right:10px;vertical-align:middle;">
+                          <img src="cid:badge-user" alt="User" width="32" height="32" style="width:32px;height:32px;border-radius:50%;display:block;border:0;" />
                         </td>
-                        <td style="vertical-align:middle;">
-                          <div style="font-size:14px;font-weight:800;color:#ffffff;">
-                            Sairam<span style="color:#a78bfa;">Dev</span>
-                          </div>
-                          <div style="font-size:10.5px;color:#cbd5e1;">Full-Stack Developer</div>
+                        <td style="vertical-align:middle;font-size:17px;font-weight:800;color:#0f172a;">
+                          Message Details
                         </td>
                       </tr>
                     </table>
                   </td>
-                  <td align="center" style="vertical-align:middle;width:38%;font-size:12px;font-style:italic;color:#e2e8f0;border-left:1px solid rgba(255,255,255,0.16);padding:0 10px;">
-                    Let&apos;s turn ideas into reality &#10024;
-                  </td>
-                  <td align="right" style="vertical-align:middle;width:26%;font-size:11.5px;font-weight:700;">
-                    <a href="https://github.com/sairammuttukuru" style="color:#c4b5fd;text-decoration:none;margin-right:10px;">GitHub</a>
-                    <a href="${safeUrl}" style="color:#c4b5fd;text-decoration:none;">Site</a>
+                </tr>
+
+                <!-- Details Key/Value Table -->
+                <tr>
+                  <td>
+                    <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
+                      <tr>
+                        <td style="width:98px;padding:6px 8px 6px 0;font-size:13.5px;color:#475569;font-weight:500;vertical-align:middle;">From:</td>
+                        <td style="padding:6px 0;font-size:15px;font-weight:800;color:#0f172a;vertical-align:middle;">
+                          ${safeName}&nbsp;
+                          <span style="display:inline-block;width:16px;height:16px;line-height:16px;text-align:center;border-radius:50%;background-color:#3b82f6;color:#ffffff;font-size:10px;font-weight:800;vertical-align:middle;">&#10003;</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style="width:98px;padding:6px 8px 6px 0;font-size:13.5px;color:#475569;font-weight:500;vertical-align:middle;">Email:</td>
+                        <td style="padding:6px 0;font-size:14px;font-weight:600;color:#5b21b6;vertical-align:middle;">
+                          &#9993;&nbsp; <a href="mailto:${safeEmail}" style="color:#5b21b6;text-decoration:none;">${safeEmail}</a>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style="width:98px;padding:6px 8px 6px 0;font-size:13.5px;color:#475569;font-weight:500;vertical-align:middle;">Subject:</td>
+                        <td style="padding:6px 0;font-size:14px;font-weight:700;color:#0f172a;vertical-align:middle;">
+                          ${safeSubject}
+                          <span style="display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;background-color:#ede9fe;color:#6d28d9;font-size:11px;font-weight:700;vertical-align:middle;">${safeProjectType}</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td colspan="2" style="padding:10px 0 8px;font-size:13.5px;color:#475569;font-weight:500;">
+                          Message:
+                        </td>
+                      </tr>
+                      <tr>
+                        <td colspan="2" style="background-color:#f1effc;border-radius:12px;padding:16px 18px;border:1px solid #e9d5ff;">
+                          <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
+                            <tr>
+                              <td style="width:28px;vertical-align:top;font-size:24px;line-height:1;font-weight:800;color:#7c3aed;">&ldquo;</td>
+                              <td style="font-size:13.5px;line-height:1.65;color:#1e293b;">
+                                ${safeMessage}
+                              </td>
+                            </tr>
+                          </table>
+                        </td>
+                      </tr>
+                    </table>
                   </td>
                 </tr>
               </table>
             </td>
           </tr>
 
-          <!-- 7. BOTTOM COPYRIGHT STRIP -->
+          <!-- 4. DUAL PILL CTA BUTTONS ROW -->
           <tr>
-            <td align="center" style="padding:0 24px 18px;font-size:11.5px;color:#475569;">
-              &copy; ${new Date().getFullYear()} SairamDev. All rights reserved. &nbsp;|&nbsp; Portfolio:
-              <a href="${safeUrl}" style="color:#6d28d9;font-weight:700;text-decoration:underline;">${displayDomain}</a>
+            <td align="center" style="padding:0 26px 20px;">
+              <table role="presentation" cellspacing="0" cellpadding="0" align="center">
+                <tr>
+                  <td style="padding:0 6px;">
+                    <a href="${replyHref}" style="display:inline-block;padding:12px 26px;border-radius:999px;background:linear-gradient(135deg,#7c3aed 0%,#5b21b6 100%);color:#ffffff;font-size:13.5px;font-weight:700;text-decoration:none;box-shadow:0 8px 20px rgba(109,40,217,0.28);">
+                      &#128172;&nbsp; Reply to Message &rsaquo;
+                    </a>
+                  </td>
+                  <td style="padding:0 6px;">
+                    <a href="${cleanUrl}" target="_blank" rel="noreferrer" style="display:inline-block;padding:11px 24px;border-radius:999px;background-color:#ffffff;border:1.5px solid #7c3aed;color:#4c1d95;font-size:13.5px;font-weight:700;text-decoration:none;">
+                      &#8599;&nbsp; View Your Portfolio
+                    </a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- 5. GENUINE INTEREST SHIELD BANNER -->
+          <tr>
+            <td style="padding:0 26px 24px;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#f4f2fc;border:1px solid #ede9fe;border-radius:14px;padding:14px 18px;">
+                <tr>
+                  <td style="width:44px;vertical-align:middle;">
+                    <img src="cid:shield-check" alt="Verified Interest" width="32" height="32" style="width:32px;height:32px;display:block;border:0;" />
+                  </td>
+                  <td style="vertical-align:middle;">
+                    <div style="font-size:13.5px;font-weight:800;color:#0f172a;">Your portfolio is receiving genuine interest!</div>
+                    <div style="font-size:12.5px;color:#475569;margin-top:2px;">Keep building. The right opportunities will find you. &#128156;</div>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- 6. FOOTER SOCIAL CIRCLES & SIGNATURE WITH SOFT LAVENDER BASE -->
+          <tr>
+            <td align="center" style="padding:18px 26px 26px;border-top:1px solid #f1f5f9;background:linear-gradient(180deg,#ffffff 0%,#f5f3ff 65%,#e0e7ff 100%);">
+              ${buildSocialRowHtml(cleanUrl)}
+              <div style="margin-top:14px;font-size:13px;font-weight:600;color:#1e293b;">
+                Thanks for being awesome! &#128640;
+              </div>
+              <div style="margin-top:4px;font-size:12px;color:#64748b;">
+                &mdash; Sairam | Portfolio Owner
+              </div>
             </td>
           </tr>
 
@@ -320,45 +294,46 @@ function buildSenderAutoReplyHtml({ name, subject, projectType, message, portfol
   const safeSubject = escapeHtml(subject)
   const safeProjectType = escapeHtml(projectType)
   const safeMessage = escapeHtml(message).replace(/\n/g, '<br />')
-  const safeUrl = escapeHtml(portfolioUrl)
-  const displayDomain = safeUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')
+  const cleanUrl = escapeHtml(portfolioUrl).replace(/\/$/, '')
 
   return `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Thanks for reaching out — SairamDev</title>
+  <title>Message Received — Sairam.dev</title>
 </head>
-<body style="margin:0;padding:0;background-color:#ede9fe;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#111827;">
-  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#ede9fe;background-image:linear-gradient(160deg,#ede9fe 0%,#f5f3ff 50%,#e0e7ff 100%);padding:26px 12px;">
+<body style="margin:0;padding:0;background-color:#edeef7;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#111827;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#edeef7;padding:26px 12px;">
     <tr>
       <td align="center">
-        <table role="presentation" width="620" cellspacing="0" cellpadding="0" style="max-width:620px;width:100%;background-color:#faf8ff;border-radius:22px;overflow:hidden;border:1px solid #ddd6fe;box-shadow:0 20px 48px rgba(76,29,149,0.14);">
+        <table role="presentation" width="600" cellspacing="0" cellpadding="0" style="max-width:600px;width:100%;background-color:#ffffff;border-radius:22px;overflow:hidden;border:1px solid #e2e8f0;box-shadow:0 18px 46px rgba(79,70,229,0.1);">
 
-          <!-- Top Header Bar -->
+          <!-- Top White Brand Bar -->
           <tr>
-            <td style="padding:16px 26px;background:linear-gradient(115deg,#090b14 0%,#161032 65%,#22114a 100%);border-bottom:2px solid #7c3aed;">
+            <td style="padding:22px 28px 10px;background-color:#ffffff;">
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
                 <tr>
                   <td align="left" style="vertical-align:middle;">
                     <table role="presentation" cellspacing="0" cellpadding="0">
                       <tr>
-                        <td style="padding-right:10px;vertical-align:middle;font-family:Consolas,monospace;font-size:21px;font-weight:800;color:#8b5cf6;">
-                          &lt;/&gt;
+                        <td style="padding-right:10px;vertical-align:middle;">
+                          <img src="cid:brand-s-logo" alt="Sairam.dev Logo" width="36" height="36" style="width:36px;height:36px;display:block;border:0;" />
                         </td>
                         <td style="vertical-align:middle;">
-                          <div style="font-size:18px;font-weight:800;color:#ffffff;letter-spacing:-0.02em;line-height:1.1;">
-                            Sairam<span style="color:#a78bfa;">Dev</span>
+                          <div style="font-size:19px;font-weight:800;color:#0f172a;letter-spacing:-0.02em;line-height:1.15;">
+                            Sairam<span style="color:#4f46e5;">.dev</span>
                           </div>
-                          <div style="font-size:11px;color:#cbd5e1;margin-top:2px;">Full-Stack Developer</div>
+                          <div style="font-size:11px;color:#64748b;font-weight:500;margin-top:2px;">
+                            Build &bull; Code &bull; Innovate
+                          </div>
                         </td>
                       </tr>
                     </table>
                   </td>
                   <td align="right" style="vertical-align:middle;">
-                    <span style="display:inline-block;padding:6px 14px;border-radius:999px;background-color:rgba(16,185,129,0.18);border:1px solid rgba(52,211,153,0.5);color:#6ee7b7;font-size:12px;font-weight:700;">
-                      Message Received &#10003;
+                    <span style="display:inline-block;padding:5px 12px;border-radius:999px;background-color:#ecfdf5;border:1px solid #a7f3d0;color:#047857;font-size:11.5px;font-weight:700;">
+                      &#10003;&nbsp; Message Received
                     </span>
                   </td>
                 </tr>
@@ -366,21 +341,27 @@ function buildSenderAutoReplyHtml({ name, subject, projectType, message, portfol
             </td>
           </tr>
 
-          <!-- Hero Greeting + Check Envelope -->
+          <!-- Hero Greeting -->
           <tr>
-            <td style="padding:26px 26px 16px;">
+            <td style="padding:18px 28px 18px;background:radial-gradient(circle at 80% 45%,rgba(221,214,254,0.34) 0%,rgba(255,255,255,0) 68%);">
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
                 <tr>
-                  <td align="left" style="vertical-align:middle;width:60%;padding-right:10px;">
-                    <h1 style="margin:0 0 10px;font-size:27px;line-height:1.2;font-weight:800;color:#0f172a;">
-                      Hi <span style="color:#7c3aed;">${firstName}</span>,<br/>Thank you for reaching out!
+                  <td align="left" style="vertical-align:middle;width:58%;padding-right:8px;">
+                    <span style="display:inline-block;padding:5px 12px;border-radius:999px;background-color:#ede9fe;border:1px solid #ddd6fe;color:#5b21b6;font-size:11.5px;font-weight:700;margin-bottom:14px;">
+                      &#9993;&nbsp; Inquiry Confirmation
+                    </span>
+                    <h1 style="margin:0 0 6px;font-size:27px;line-height:1.15;font-weight:800;color:#0f172a;">
+                      Hi ${firstName}! &#128075;
                     </h1>
-                    <p style="margin:0;font-size:13.5px;line-height:1.6;color:#475569;">
-                      I&apos;ve received your message and I&apos;ll get back to you as soon as possible.
+                    <h2 style="margin:0 0 12px;font-size:22px;line-height:1.25;font-weight:800;color:#0f172a;">
+                      <span style="color:#7c3aed;border-bottom:3px solid #a78bfa;padding-bottom:1px;">Thank you</span> for reaching out!
+                    </h2>
+                    <p style="margin:0;font-size:13.5px;line-height:1.58;color:#475569;">
+                      I&apos;ve received your message and will review it and reply as soon as possible.
                     </p>
                   </td>
-                  <td align="right" style="vertical-align:middle;width:40%;">
-                    <img src="cid:hero-confirm" alt="Message Received Confirmation" width="190" style="width:190px;max-width:100%;height:auto;display:block;border:0;" />
+                  <td align="right" style="vertical-align:middle;width:42%;">
+                    <img src="cid:hero-confirm" alt="Confirmation Envelope" width="195" style="width:195px;max-width:100%;height:auto;display:block;border:0;" />
                   </td>
                 </tr>
               </table>
@@ -389,30 +370,34 @@ function buildSenderAutoReplyHtml({ name, subject, projectType, message, portfol
 
           <!-- Summary Card -->
           <tr>
-            <td style="padding:0 24px 18px;">
-              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#ffffff;border:1px solid #e9d5ff;border-radius:16px;padding:18px 20px;box-shadow:0 6px 20px rgba(109,40,217,0.06);">
+            <td style="padding:0 26px 20px;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#fcfbff;border:1px solid #e2e8f0;border-radius:16px;padding:20px 22px;box-shadow:0 6px 22px rgba(15,23,42,0.04);">
                 <tr>
-                  <td style="padding-bottom:12px;border-bottom:1px solid #f1f5f9;">
-                    <span style="display:inline-block;padding:5px 13px;border-radius:999px;background-color:#f3e8ff;color:#4c1d95;font-size:13px;font-weight:800;">
-                      &#10003;&nbsp; Here&apos;s a quick summary of your message:
-                    </span>
+                  <td style="padding-bottom:12px;font-size:15px;font-weight:800;color:#0f172a;">
+                    &#10003;&nbsp; Summary of Your Message
                   </td>
                 </tr>
                 <tr>
-                  <td style="padding-top:12px;">
+                  <td>
                     <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
                       <tr>
-                        <td style="width:115px;padding:4px 8px 6px 0;font-size:13px;font-weight:700;color:#475569;vertical-align:top;">Subject</td>
-                        <td style="padding:4px 0 6px;font-size:13.5px;font-weight:700;color:#0f172a;">${safeSubject}</td>
+                        <td style="width:105px;padding:5px 8px 5px 0;font-size:13px;color:#475569;font-weight:500;">Subject:</td>
+                        <td style="padding:5px 0;font-size:14px;font-weight:700;color:#0f172a;">${safeSubject}</td>
                       </tr>
                       <tr>
-                        <td style="width:115px;padding:4px 8px 10px 0;font-size:13px;font-weight:700;color:#475569;vertical-align:top;">Project Type</td>
-                        <td style="padding:4px 0 10px;font-size:13px;font-weight:700;color:#6d28d9;">${safeProjectType}</td>
+                        <td style="width:105px;padding:5px 8px 10px 0;font-size:13px;color:#475569;font-weight:500;">Project Type:</td>
+                        <td style="padding:5px 0 10px;">
+                          <span style="display:inline-block;padding:2px 10px;border-radius:999px;background-color:#ede9fe;color:#6d28d9;font-size:11.5px;font-weight:700;">${safeProjectType}</span>
+                        </td>
                       </tr>
                       <tr>
-                        <td style="width:115px;padding:4px 8px 0 0;font-size:13px;font-weight:700;color:#475569;vertical-align:top;">Your Message</td>
-                        <td style="padding:10px 14px;font-size:13px;line-height:1.6;color:#1e293b;background-color:#f6f4ff;border-left:3.5px solid #7c3aed;border-radius:8px;">
-                          &ldquo;${safeMessage}&rdquo;
+                        <td colspan="2" style="background-color:#f1effc;border-radius:12px;padding:14px 16px;border:1px solid #e9d5ff;">
+                          <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
+                            <tr>
+                              <td style="width:26px;vertical-align:top;font-size:22px;line-height:1;font-weight:800;color:#7c3aed;">&ldquo;</td>
+                              <td style="font-size:13.5px;line-height:1.62;color:#1e293b;">${safeMessage}</td>
+                            </tr>
+                          </table>
                         </td>
                       </tr>
                     </table>
@@ -422,18 +407,19 @@ function buildSenderAutoReplyHtml({ name, subject, projectType, message, portfol
             </td>
           </tr>
 
-          <!-- What Happens Next -->
+          <!-- Dual Action Buttons -->
           <tr>
-            <td style="padding:0 26px 22px;">
-              <h2 style="margin:0 0 8px;font-size:16px;font-weight:800;color:#0f172a;">&#128640;&nbsp; What Happens Next?</h2>
-              <p style="margin:0 0 18px;font-size:13.5px;line-height:1.6;color:#475569;">
-                I&apos;ll review your inquiry and get back to you soon (typically within 24 hours). In the meantime, feel free to explore my portfolio and project architectures.
-              </p>
+            <td align="center" style="padding:0 26px 20px;">
               <table role="presentation" cellspacing="0" cellpadding="0" align="center">
                 <tr>
-                  <td align="center">
-                    <a href="${safeUrl}" style="display:inline-block;padding:12px 28px;border-radius:999px;background:linear-gradient(135deg,#7c3aed 0%,#4f46e5 100%);color:#ffffff;font-size:14px;font-weight:800;text-decoration:none;box-shadow:0 10px 24px rgba(109,40,217,0.3);">
-                      Visit My Portfolio &rarr;
+                  <td style="padding:0 6px;">
+                    <a href="${cleanUrl}" target="_blank" rel="noreferrer" style="display:inline-block;padding:12px 24px;border-radius:999px;background:linear-gradient(135deg,#7c3aed 0%,#5b21b6 100%);color:#ffffff;font-size:13.5px;font-weight:700;text-decoration:none;box-shadow:0 8px 20px rgba(109,40,217,0.28);">
+                      Visit My Portfolio &rsaquo;
+                    </a>
+                  </td>
+                  <td style="padding:0 6px;">
+                    <a href="${GITHUB_URL}" target="_blank" rel="noreferrer" style="display:inline-block;padding:11px 24px;border-radius:999px;background-color:#ffffff;border:1.5px solid #7c3aed;color:#4c1d95;font-size:13.5px;font-weight:700;text-decoration:none;">
+                      Explore GitHub &rarr;
                     </a>
                   </td>
                 </tr>
@@ -441,30 +427,33 @@ function buildSenderAutoReplyHtml({ name, subject, projectType, message, portfol
             </td>
           </tr>
 
-          <!-- Sign-Off Bar -->
+          <!-- Shield Note -->
           <tr>
-            <td style="padding:0 18px 14px;">
-              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:linear-gradient(115deg,#090b14 0%,#161032 65%,#22114a 100%);border-radius:14px;padding:16px 20px;">
+            <td style="padding:0 26px 24px;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#f4f2fc;border:1px solid #ede9fe;border-radius:14px;padding:14px 18px;">
                 <tr>
-                  <td align="left" style="vertical-align:middle;">
-                    <div style="font-style:italic;color:#c4b5fd;font-size:12px;margin-bottom:4px;">Let&apos;s turn great ideas into reality!</div>
-                    <div style="color:#ffffff;font-weight:800;font-size:14px;">Sairam Muttukuru</div>
-                    <div style="color:#cbd5e1;font-size:11px;">Full-Stack Developer</div>
+                  <td style="width:44px;vertical-align:middle;">
+                    <img src="cid:shield-check" alt="Fast Response" width="32" height="32" style="width:32px;height:32px;display:block;border:0;" />
                   </td>
-                  <td align="right" style="vertical-align:middle;font-size:11.5px;font-weight:700;">
-                    <a href="https://github.com/sairammuttukuru" style="color:#c4b5fd;text-decoration:none;margin-right:10px;">GitHub</a>
-                    <a href="${safeUrl}" style="color:#c4b5fd;text-decoration:none;">Portfolio</a>
+                  <td style="vertical-align:middle;">
+                    <div style="font-size:13.5px;font-weight:800;color:#0f172a;">I typically respond within 24 hours.</div>
+                    <div style="font-size:12.5px;color:#475569;margin-top:2px;">Feel free to explore my live demos &amp; LinkedIn in the meantime! &#128156;</div>
                   </td>
                 </tr>
               </table>
             </td>
           </tr>
 
-          <!-- Bottom Copyright Strip -->
+          <!-- Footer -->
           <tr>
-            <td align="center" style="padding:0 24px 18px;font-size:11.5px;color:#475569;">
-              &copy; ${new Date().getFullYear()} SairamDev. All rights reserved. &nbsp;|&nbsp; Portfolio:
-              <a href="${safeUrl}" style="color:#6d28d9;font-weight:700;text-decoration:underline;">${displayDomain}</a>
+            <td align="center" style="padding:18px 26px 26px;border-top:1px solid #f1f5f9;background:linear-gradient(180deg,#ffffff 0%,#f5f3ff 65%,#e0e7ff 100%);">
+              ${buildSocialRowHtml(cleanUrl)}
+              <div style="margin-top:14px;font-size:13px;font-weight:600;color:#1e293b;">
+                Let&apos;s turn great ideas into reality! &#128640;
+              </div>
+              <div style="margin-top:4px;font-size:12px;color:#64748b;">
+                &mdash; Sairam Muttukuru | Full-Stack Developer
+              </div>
             </td>
           </tr>
 
@@ -519,9 +508,8 @@ export default async function handler(req, res) {
 
     const hostHeader = req.headers?.host
     const proto = req.headers?.['x-forwarded-proto'] || (hostHeader?.includes('localhost') ? 'http' : 'https')
-    const inferredOrigin = hostHeader ? `${proto}://${hostHeader}` : 'https://sairamdev.vercel.app'
+    const inferredOrigin = hostHeader ? `${proto}://${hostHeader}` : 'https://sairam-portfolio-latest.vercel.app'
     const portfolioUrl = process.env.PORTFOLIO_URL || req.headers?.origin || inferredOrigin
-    const receivedAt = formatIstTimestamp(new Date())
 
     const transporter = nodemailer.createTransport({
       service: 'gmail',
@@ -531,24 +519,58 @@ export default async function handler(req, res) {
       }
     })
 
+    const sharedSocialAttachments = [
+      {
+        filename: 'brand-s-logo.png',
+        content: Buffer.from(BRAND_S_LOGO_B64, 'base64'),
+        cid: 'brand-s-logo',
+        contentDisposition: 'inline'
+      },
+      {
+        filename: 'shield-check.png',
+        content: Buffer.from(SHIELD_CHECK_B64, 'base64'),
+        cid: 'shield-check',
+        contentDisposition: 'inline'
+      },
+      {
+        filename: 'social-github.png',
+        content: Buffer.from(SOCIAL_GITHUB_B64, 'base64'),
+        cid: 'social-github',
+        contentDisposition: 'inline'
+      },
+      {
+        filename: 'social-linkedin.png',
+        content: Buffer.from(SOCIAL_LINKEDIN_B64, 'base64'),
+        cid: 'social-linkedin',
+        contentDisposition: 'inline'
+      },
+      {
+        filename: 'social-web.png',
+        content: Buffer.from(SOCIAL_WEB_B64, 'base64'),
+        cid: 'social-web',
+        contentDisposition: 'inline'
+      }
+    ]
+
     const ownerMail = {
-      from: `"SairamDev Portfolio" <${gmailUser}>`,
+      from: `"Sairam.dev Portfolio" <${gmailUser}>`,
       to: ownerInbox,
       replyTo: `"${name}" <${email}>`,
-      subject: `[Portfolio Inquiry] ${subject} — from ${name}`,
-      text: `New Portfolio Inquiry\nReceived on: ${receivedAt}\nFrom: ${name} (${email})\nSubject: ${subject}\nProject Type: ${projectType}\n\nMessage:\n${message}`,
-      html: buildOwnerInquiryHtml({ name, email, subject, projectType, message, portfolioUrl, receivedAt }),
+      subject: `[Sairam.dev] ${subject} — from ${name}`,
+      text: `Hey Sairam! Someone wants to connect with you.\nFrom: ${name} (${email})\nSubject: ${subject} (${projectType})\n\nMessage:\n${message}`,
+      html: buildOwnerInquiryHtml({ name, email, subject, projectType, message, portfolioUrl }),
       attachments: [
+        ...sharedSocialAttachments,
         {
-          filename: 'hero-inquiry.png',
-          content: Buffer.from(HERO_INQUIRY_PNG_B64, 'base64'),
-          cid: 'hero-inquiry',
+          filename: 'hero-connect-dev.png',
+          content: Buffer.from(HERO_CONNECT_DEV_B64, 'base64'),
+          cid: 'hero-connect-dev',
           contentDisposition: 'inline'
         },
         {
-          filename: 'avatar-user.png',
-          content: Buffer.from(AVATAR_USER_PNG_B64, 'base64'),
-          cid: 'avatar-user',
+          filename: 'badge-user.png',
+          content: Buffer.from(BADGE_USER_B64, 'base64'),
+          cid: 'badge-user',
           contentDisposition: 'inline'
         }
       ]
@@ -558,10 +580,11 @@ export default async function handler(req, res) {
       from: `"Sairam Muttukuru" <${gmailUser}>`,
       to: email,
       replyTo: ownerInbox,
-      subject: `Thanks for reaching out, ${name.split(/\s+/)[0]}! — SairamDev`,
-      text: `Hi ${name},\n\nThank you for reaching out! I've received your message ("${subject}") and will reply as soon as possible.\n\nYour message:\n"${message}"\n\nBest regards,\nSairam Muttukuru\nFull-Stack Developer`,
+      subject: `Thanks for reaching out, ${name.split(/\s+/)[0]}! — Sairam.dev`,
+      text: `Hi ${name},\n\nThank you for reaching out! I've received your message ("${subject}") and will reply as soon as possible.\n\nYour message:\n"${message}"\n\n— Sairam Muttukuru | Full-Stack Developer`,
       html: buildSenderAutoReplyHtml({ name, subject, projectType, message, portfolioUrl }),
       attachments: [
+        ...sharedSocialAttachments,
         {
           filename: 'hero-confirm.png',
           content: Buffer.from(HERO_CONFIRM_PNG_B64, 'base64'),
