@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <!-- Rich Obsidian-Sapphire Squircle Backdrop -->
+    <radialGradient id="sqBg" cx="28%" cy="22%" r="95%">
+      <stop offset="0%" stop-color="#17387a" />
+      <stop offset="48%" stop-color="#071430" />
+      <stop offset="100%" stop-color="#020617" />
+    </radialGradient>
+
+    <!-- Crisp Electric-Cyan to Indigo Rim -->
+    <linearGradient id="sqRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7dd3fc" />
+      <stop offset="50%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#4f46e5" />
+    </linearGradient>
+
+    <!-- Sculptural Gradient for Bold Letter S -->
+    <linearGradient id="sGlyphGrad" x1="20%" y1="8%" x2="82%" y2="92%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="38%" stop-color="#bae6fd" />
+      <stop offset="68%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#2563eb" />
+    </linearGradient>
+
+    <!-- Soft Cosmic Glow Behind Letter S -->
+    <radialGradient id="sAura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.42" />
+      <stop offset="65%" stop-color="#2563eb" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#020617" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Diagonal Glass Gloss -->
+    <linearGradient id="glassSheen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.16" />
+      <stop offset="45%" stop-color="#38bdf8" stop-opacity="0.04" />
+      <stop offset="100%" stop-color="#020617" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <!-- Sleek Rounded Squircle Crest -->
+  <rect x="4" y="4" width="120" height="120" rx="32" fill="url(#sqBg)" stroke="url(#sqRim)" stroke-width="4.5" />
+
+  <!-- Subtle Glass Sheen Overlay -->
+  <rect x="8" y="8" width="112" height="112" rx="28" fill="url(#glassSheen)" />
+
+  <!-- Centered Cosmic Aura -->
+  <circle cx="64" cy="64" r="44" fill="url(#sAura)" />
+
+  <!-- Bold, Crisp Continuous Geometric "S" Monogram -->
+  <path
+    d="M89.5 34.5C84.2 26.8 74.8 22.5 63.4 22.5C45.8 22.5 34 32.8 34 46.8C34 61.6 46.2 66.8 62.8 70.1C75.1 72.5 79.4 75.3 79.4 81.4C79.4 87.8 73.1 91.8 63.2 91.8C53.2 91.8 46.1 87.4 41.2 80.2L29.6 90.4C36.8 100.6 48.6 106 63.4 106C82.4 106 95.4 95.3 95.4 80.5C95.4 65.4 83.2 60.2 66.2 56.9C54.1 54.5 50 51.9 50 45.9C50 40.1 55.6 36.5 63.8 36.5C71.8 36.5 77.6 40 81.2 45.6L89.5 34.5Z"
+    fill="url(#sGlyphGrad)"
+  />
+
+  <!-- Signature Glowing Cyan Node Accent -->
+  <circle cx="101" cy="27" r="7" fill="#38bdf8" fill-opacity="0.28" />
+  <circle cx="101" cy="27" r="4" fill="#7dd3fc" />
+</svg>

@@ -7,6 +7,7 @@ import WorkProcess from './components/WorkProcess'
 import FeaturedProjects from './components/FeaturedProjects'
 import MyWorkstation from './components/MyWorkstation'
 import ContactFooter from './components/ContactFooter'
+import ContactModal from './components/ContactModal'
 
 import './App.css'
 
@@ -51,13 +52,13 @@ function smoothScrollTo(targetY, duration = 680) {
 
 function scrollToSection(id, offset = 75) {
   if (id === 'home') {
-    smoothScrollTo(0, 620)
+    smoothScrollTo(0, 540)
     return
   }
   const el = document.getElementById(id)
   if (el) {
     const yCoord = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop) - offset
-    smoothScrollTo(Math.max(0, yCoord), 720)
+    smoothScrollTo(Math.max(0, yCoord), 580)
   }
 }
 
@@ -118,29 +119,32 @@ function SectionBridge() {
   )
 }
 
-// Scroll-linked Stage Reveal for silky section-to-section flow
-// Uses opacity-only outer wrapper when child hosts position:fixed modals
-function ScrollSectionStage({ children, allowTransform = true }) {
-  const ref = useRef(null)
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ['start 0.98', 'start 0.62']
-  })
-  const smooth = useSpring(scrollYProgress, { stiffness: 150, damping: 26, restDelta: 0.001 })
-  const opacity = useTransform(smooth, [0, 1], [0.35, 1])
-  const y = useTransform(smooth, [0, 1], [36, 0])
-  const scale = useTransform(smooth, [0, 1], [0.984, 1])
-
+// Friction-free GPU Section Reveal (never fights scroll wheel velocity)
+function ScrollSectionStage({ children }) {
   return (
     <motion.div
-      ref={ref}
       className="scroll-section-stage"
-      style={allowTransform ? { opacity, y, scale } : { opacity }}
+      initial={{ opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.04 }}
+      transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
     >
       {children}
     </motion.div>
   )
 }
+
+const SECTION_RAIL_ITEMS = [
+  { id: 'home', label: 'Home' },
+  { id: 'about', label: 'About' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'process', label: 'Process' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'workstation', label: 'Workstation' },
+  { id: 'contact', label: 'Contact' }
+]
+
+const RESUME_PDF_URL = '/Resume/Sairam_Resume%20now%20latest.pdf'
 
 const HERO_PARTICLES = [
   { id: 1, left: '8%', top: '24%', size: 3, delay: '0s', duration: '9s' },
@@ -165,6 +169,7 @@ export default function App() {
   const [isLoading, setIsLoading] = useState(true)
   const [loadProgress, setLoadProgress] = useState(0)
   const [activeTab, setActiveTab] = useState('Home')
+  const [activeSectionId, setActiveSectionId] = useState('home')
   const [isProjectsOpen, setIsProjectsOpen] = useState(false)
   const [isContactOpen, setIsContactOpen] = useState(false)
   const [isResumeModalOpen, setIsResumeModalOpen] = useState(false)
@@ -181,20 +186,20 @@ export default function App() {
     restDelta: 0.001
   })
 
-  // Snappy preloader (~500ms) so Hero entrance plays visibly as soon as it clears
+  // Refined cosmic boot preloader (~900ms crisp telemetry sequence)
   useEffect(() => {
     let current = 0
     const timer = setInterval(() => {
-      current += Math.max(8, Math.round((100 - current) * 0.34 + 6))
+      current += Math.max(5, Math.round((100 - current) * 0.22 + 4))
       if (current >= 100) {
         current = 100
         setLoadProgress(100)
         clearInterval(timer)
-        setTimeout(() => setIsLoading(false), 180)
+        setTimeout(() => setIsLoading(false), 240)
       } else {
         setLoadProgress(current)
       }
-    }, 28)
+    }, 32)
     return () => clearInterval(timer)
   }, [])
 
@@ -215,7 +220,10 @@ export default function App() {
         requestAnimationFrame(() => {
           const y = window.scrollY
           setIsScrolled(y > 30)
-          if (y < 220) setActiveTab('Home')
+          if (y < 220) {
+            setActiveTab('Home')
+            setActiveSectionId('home')
+          }
           ticking = false
         })
         ticking = true
@@ -241,6 +249,7 @@ export default function App() {
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
+            setActiveSectionId(entry.target.id)
             const match = sectionMap.find((s) => s.id === entry.target.id)
             if (match) setActiveTab(match.name)
           }
@@ -281,6 +290,24 @@ export default function App() {
 
   const resetHeroMouse = () => setMouseParallax({ x: 0, y: 0 })
 
+  const handleDownloadResume = async () => {
+    try {
+      const res = await fetch(RESUME_PDF_URL)
+      if (!res.ok) throw new Error('Failed to fetch resume')
+      const blob = await res.blob()
+      const blobUrl = URL.createObjectURL(blob)
+      const link = document.createElement('a')
+      link.href = blobUrl
+      link.download = 'Sairam_Muttukuru_Resume.pdf'
+      document.body.appendChild(link)
+      link.click()
+      link.remove()
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 1500)
+    } catch {
+      window.open(RESUME_PDF_URL, '_blank', 'noopener,noreferrer')
+    }
+  }
+
   const handleNavClick = (tabName) => {
     setActiveTab(tabName)
     if (tabName === 'Home') scrollToSection('home')
@@ -293,12 +320,20 @@ export default function App() {
 
   const navMenuItems = ['Home', 'About', 'Skills', 'Process', 'Projects', 'Contact']
   const heroReady = !isLoading
+  const loaderStatus =
+    loadProgress < 35
+      ? 'INITIALIZING ARCHITECTURE'
+      : loadProgress < 75
+        ? 'MOUNTING SHOWCASE & SKILLS'
+        : loadProgress < 100
+          ? 'CALIBRATING MOTION ENGINE'
+          : 'SYSTEM ONLINE'
 
   return (
     <MotionConfig reducedMotion="user">
       <div className="hero-page-wrapper">
         {/* ====================================================================
-            0. SNAPPY CINEMATIC PRELOADER
+            0. COSMIC CYBERNETIC STUDIO LOADER
             ==================================================================== */}
         <AnimatePresence>
           {isLoading && (
@@ -308,13 +343,15 @@ export default function App() {
               initial={{ opacity: 1 }}
               exit={{
                 opacity: 0,
-                scale: 1.03,
+                scale: 1.04,
                 pointerEvents: 'none',
-                transition: { duration: 0.45, ease: [0.16, 1, 0.3, 1] }
+                transition: { duration: 0.48, ease: [0.16, 1, 0.3, 1] }
               }}
             >
+              <div className="preloader-grid-bg" aria-hidden="true" />
               <div className="preloader-content-box">
                 <div className="preloader-logo-ring">
+                  <div className="preloader-outer-halo" />
                   <div className="preloader-neon-orbit orbit-1" />
                   <div className="preloader-neon-orbit orbit-2" />
                   <div className="preloader-center-badge">
@@ -328,6 +365,8 @@ export default function App() {
                   <span className="p-domain">dev</span>
                 </div>
 
+                <div className="preloader-tagline">{loaderStatus}</div>
+
                 <div className="preloader-track-bar">
                   <div
                     className="preloader-track-fill"
@@ -338,12 +377,33 @@ export default function App() {
                 </div>
 
                 <div className="preloader-percent-num">
-                  <span>{Math.min(loadProgress, 100)}</span>%
+                  <span>{String(Math.min(loadProgress, 100)).padStart(2, '0')}</span>%
                 </div>
               </div>
             </motion.div>
           )}
         </AnimatePresence>
+
+        {/* Floating Desktop Section Navigator Rail */}
+        {heroReady && (
+          <nav className="section-rail-nav" aria-label="Section quick navigation">
+            {SECTION_RAIL_ITEMS.map((item) => {
+              const isActive = activeSectionId === item.id
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  className={`section-rail-dot-btn ${isActive ? 'is-active' : ''}`}
+                  onClick={() => scrollToSection(item.id)}
+                  aria-label={`Jump to ${item.label}`}
+                >
+                  <span className="section-rail-tooltip">{item.label}</span>
+                  <span className="section-rail-dot" />
+                </button>
+              )
+            })}
+          </nav>
+        )}
 
         {/* 0.5. COSMIC TOP SCROLL PROGRESS RIBBON */}
         <motion.div
@@ -696,35 +756,29 @@ export default function App() {
         </div>
 
         {/* ====================================================================
-            PORTFOLIO SECTIONS (Scroll-linked transitions & luminous seams)
+            PORTFOLIO SECTIONS (Friction-free GPU transitions & luminous seams)
             ==================================================================== */}
         <SectionBridge />
-        <ScrollSectionStage allowTransform>
+        <ScrollSectionStage>
           <About />
         </ScrollSectionStage>
 
         <SectionBridge />
-        <ScrollSectionStage allowTransform>
+        <ScrollSectionStage>
           <TechnicalSkills />
         </ScrollSectionStage>
 
         <SectionBridge />
-        <ScrollSectionStage allowTransform={false}>
-          <WorkProcess />
-        </ScrollSectionStage>
+        <WorkProcess />
 
         <SectionBridge />
-        <ScrollSectionStage allowTransform={false}>
-          <FeaturedProjects />
-        </ScrollSectionStage>
+        <FeaturedProjects />
 
         <SectionBridge />
-        <ScrollSectionStage allowTransform={false}>
-          <MyWorkstation />
-        </ScrollSectionStage>
+        <MyWorkstation />
 
         <SectionBridge />
-        <ScrollSectionStage allowTransform>
+        <ScrollSectionStage>
           <ContactFooter
             onNavigate={(sectionId) => scrollToSection(sectionId)}
             onOpenContact={() => setIsContactOpen(true)}
@@ -759,113 +813,84 @@ export default function App() {
 
         {isResumeModalOpen && (
           <div className="modal-overlay" onClick={() => setIsResumeModalOpen(false)}>
-            <div className="modal-content-card" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-content-card modal-resume-card" onClick={(e) => e.stopPropagation()}>
               <div className="modal-header">
-                <h3 className="modal-title">
-                  Sairam's <span className="modal-title-accent">Resume</span>
-                </h3>
+                <div>
+                  <span className="modal-kicker">CURRICULUM VITAE</span>
+                  <h3 className="modal-title">
+                    Sairam&apos;s <span className="modal-title-accent">Resume</span>
+                  </h3>
+                </div>
                 <button
                   type="button"
                   className="modal-close-btn"
                   onClick={() => setIsResumeModalOpen(false)}
+                  aria-label="Close resume modal"
                 >
                   ✕
                 </button>
               </div>
 
-              <div style={{ color: '#cec2b9', fontSize: '0.94rem', lineHeight: 1.6, marginBottom: '22px' }}>
-                <div style={{ background: 'rgba(255,255,255,0.03)', padding: '18px', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.08)', marginBottom: '16px' }}>
-                  <h4 style={{ color: '#fff', fontSize: '1.1rem', marginBottom: '4px' }}>Sairam</h4>
-                  <p style={{ color: '#38bdf8', fontWeight: 600, fontSize: '0.86rem', marginBottom: '8px' }}>
-                    Computer Science Graduate • Backend &amp; Full-Stack Developer
-                  </p>
-                  <p style={{ fontSize: '0.86rem', color: '#94a3b8' }}>
-                    Specializing in Java, Spring Boot, React.js, PostgreSQL, RESTful APIs, and scalable distributed software architecture.
+              <div className="resume-preview-summary">
+                <div>
+                  <h4 className="resume-summary-name">Sairam Muttukuru</h4>
+                  <p className="resume-summary-role">
+                    B.Tech CSE Graduate • Backend &amp; Full-Stack Developer (Java, Spring Boot, React, PostgreSQL)
                   </p>
                 </div>
-
-                <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
-                  <a
-                    href="#download"
-                    onClick={(e) => {
-                      e.preventDefault()
-                      alert('Resume download started! (Add your resume.pdf to public folder to link actual PDF)')
-                      setIsResumeModalOpen(false)
-                    }}
-                    className="btn-hero-primary"
-                    style={{ textDecoration: 'none' }}
-                  >
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                      <polyline points="7 10 12 15 17 10" />
-                      <line x1="12" y1="15" x2="12" y2="3" />
-                    </svg>
-                    <span>Download PDF</span>
-                  </a>
-
-                  <button
-                    type="button"
-                    className="btn-hero-secondary"
-                    onClick={() => {
-                      setIsResumeModalOpen(false)
-                      setIsContactOpen(true)
-                    }}
-                  >
-                    <span>Request Full CV via Email</span>
-                  </button>
-                </div>
+                <span className="resume-pdf-badge">PDF • Updated</span>
               </div>
-            </div>
-          </div>
-        )}
 
-        {isContactOpen && (
-          <div className="modal-overlay" onClick={() => setIsContactOpen(false)}>
-            <div className="modal-content-card" onClick={(e) => e.stopPropagation()}>
-              <div className="modal-header">
-                <h3 className="modal-title">
-                  Get In <span className="modal-title-accent">Touch</span>
-                </h3>
+              <div className="resume-pdf-viewer-frame">
+                <iframe
+                  src={`${RESUME_PDF_URL}#view=FitH`}
+                  title="Sairam Muttukuru Resume PDF Preview"
+                  className="resume-pdf-iframe"
+                />
+              </div>
+
+              <div className="resume-modal-actions">
                 <button
                   type="button"
-                  className="modal-close-btn"
-                  onClick={() => setIsContactOpen(false)}
+                  onClick={handleDownloadResume}
+                  className="btn-hero-primary"
                 >
-                  ✕
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                  <span>Download Resume PDF</span>
+                </button>
+
+                <a
+                  href={RESUME_PDF_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn-hero-secondary"
+                >
+                  <span>Open in New Tab ↗</span>
+                </a>
+
+                <button
+                  type="button"
+                  className="btn-hero-secondary"
+                  onClick={() => {
+                    setIsResumeModalOpen(false)
+                    setIsContactOpen(true)
+                  }}
+                >
+                  <span>Contact Sairam</span>
                 </button>
               </div>
-
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault()
-                  alert('Thank you! Your message has been sent to Sairam.')
-                  setIsContactOpen(false)
-                }}
-                className="contact-form"
-              >
-                <div className="form-group">
-                  <label className="form-label">Your Name</label>
-                  <input required placeholder="Alex Morgan" className="form-input" />
-                </div>
-
-                <div className="form-group">
-                  <label className="form-label">Your Email</label>
-                  <input required type="email" placeholder="alex@company.com" className="form-input" />
-                </div>
-
-                <div className="form-group">
-                  <label className="form-label">Message</label>
-                  <textarea required placeholder="Hi Sairam, let's discuss an engineering opportunity..." className="form-textarea" />
-                </div>
-
-                <button type="submit" className="btn-hero-primary" style={{ alignSelf: 'flex-start', marginTop: '6px' }}>
-                  <span>Send Message</span>
-                  <span>→</span>
-                </button>
-              </form>
             </div>
           </div>
         )}
+
+        <ContactModal
+          isOpen={isContactOpen}
+          onClose={() => setIsContactOpen(false)}
+        />
 
         {isInfoModalOpen && (
           <div className="modal-overlay" onClick={() => setIsInfoModalOpen(null)}>

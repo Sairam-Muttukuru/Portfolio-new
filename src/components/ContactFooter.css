@@ -1,5 +1,6 @@
 /* ==========================================================================
-   06. CONTACT CTA & FOOTER — Dark Cosmic Navy (#020617) & Electric Cyan (#38bdf8)
+   06. CONTACT FINALE & FOOTER — Cosmic Horizon Aurora & Glass Finale Card
+   Dark Cosmic Navy (#020617) • Electric Cyan (#38bdf8) • Royal Blue (#2563eb)
    ========================================================================== */
 
 .contact-footer-section {
@@ -7,38 +8,106 @@
   width: 100%;
   background-color: #020617;
   background-image:
-    radial-gradient(ellipse 65% 50% at 80% 18%, rgba(14, 165, 233, 0.14) 0%, transparent 62%),
-    radial-gradient(ellipse 60% 50% at 15% 65%, rgba(37, 99, 235, 0.12) 0%, transparent 65%);
+    radial-gradient(ellipse 75% 55% at 50% 0%, rgba(14, 165, 233, 0.16) 0%, transparent 62%),
+    radial-gradient(ellipse 65% 55% at 15% 75%, rgba(37, 99, 235, 0.14) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 45% at 88% 82%, rgba(56, 189, 248, 0.1) 0%, transparent 60%);
   color: #f8fafc;
-  border-top: 1px solid rgba(56, 189, 248, 0.14);
+  padding: 88px 32px 36px;
   overflow: hidden;
 }
 
-.cf-ambient-glow-top {
+.cf-horizon-dome {
   position: absolute;
-  top: -120px;
+  top: -1px;
   left: 50%;
   transform: translateX(-50%);
-  width: 780px;
-  height: 260px;
-  background: radial-gradient(ellipse at center, rgba(56, 189, 248, 0.14) 0%, transparent 72%);
+  width: min(92%, 1180px);
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, rgba(56, 189, 248, 0.85) 50%, transparent 100%);
+  box-shadow: 0 0 28px 4px rgba(56, 189, 248, 0.45);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.cf-grid-backdrop {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 30%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 30%, #000 35%, transparent 100%);
   pointer-events: none;
   z-index: 0;
 }
 
-/* ==========================================================================
-   1. CTA BAND ("HAVE A PROJECT? LET'S TALK" + ORBITAL HIRE ME)
-   ========================================================================== */
-.cf-cta-container {
+.cf-ambient-glow-top {
+  position: absolute;
+  top: -140px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 820px;
+  height: 300px;
+  background: radial-gradient(ellipse at center, rgba(56, 189, 248, 0.16) 0%, transparent 72%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cf-inner-container {
   position: relative;
   z-index: 2;
   max-width: 1280px;
   margin: 0 auto;
-  padding: 96px 32px 76px;
+}
+
+/* ==========================================================================
+   1. COSMIC FINALE SHOWCASE CARD
+   ========================================================================== */
+.cf-finale-card {
+  position: relative;
+  border-radius: 28px;
+  background: linear-gradient(155deg, rgba(10, 21, 44, 0.92) 0%, rgba(4, 11, 26, 0.96) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  box-shadow:
+    0 28px 72px rgba(0, 0, 0, 0.6),
+    0 0 50px rgba(56, 189, 248, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+  margin-bottom: 58px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.cf-finale-card > *:not(.cf-finale-spotlight) {
+  position: relative;
+  z-index: 2;
+}
+
+.cf-finale-spotlight {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    520px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(56, 189, 248, 0.12),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.cf-finale-card:hover .cf-finale-spotlight {
+  opacity: 1;
+}
+
+.cf-cta-row {
+  padding: 54px 52px 46px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 48px;
+  gap: 44px;
 }
 
 .cf-cta-left {
@@ -48,29 +117,30 @@
 .cf-availability-pill {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 5px 14px;
+  gap: 9px;
+  padding: 6px 15px;
   border-radius: 9999px;
-  background: rgba(15, 23, 42, 0.8);
-  border: 1px solid rgba(56, 189, 248, 0.3);
+  background: rgba(15, 23, 42, 0.88);
+  border: 1px solid rgba(52, 211, 153, 0.38);
   font-size: 0.72rem;
   font-weight: 800;
-  letter-spacing: 0.16em;
-  color: #7dd3fc;
-  margin-bottom: 18px;
+  letter-spacing: 0.15em;
+  color: #6ee7b7;
+  margin-bottom: 20px;
 }
 
 .cf-avail-dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #22c55e;
-  box-shadow: 0 0 10px #22c55e;
+  background: #34d399;
+  box-shadow: 0 0 10px #34d399;
+  animation: pulseGlow 2.2s infinite;
 }
 
 .cf-cta-headline {
   font-family: var(--font-sans), 'Plus Jakarta Sans', sans-serif;
-  font-size: clamp(2.6rem, 5.2vw, 4.4rem);
+  font-size: clamp(2.5rem, 4.8vw, 4.1rem);
   font-weight: 800;
   line-height: 1.06;
   letter-spacing: -0.03em;
@@ -81,40 +151,109 @@
 }
 
 .cf-cta-accent {
-  background: linear-gradient(115deg, #38bdf8 0%, #7dd3fc 50%, #60a5fa 100%);
+  background: linear-gradient(115deg, #38bdf8 0%, #7dd3fc 48%, #818cf8 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 0 26px rgba(56, 189, 248, 0.4));
+  filter: drop-shadow(0 0 26px rgba(56, 189, 248, 0.36));
 }
 
 .cf-cta-pitch {
-  font-size: 1.02rem;
+  font-size: 1rem;
   line-height: 1.65;
-  color: #94a3b8;
-  max-width: 580px;
-  margin: 0;
+  color: #cbd5e1;
+  max-width: 590px;
+  margin: 0 0 28px 0;
 }
 
-/* Magnetic / Orbital HIRE ME Button */
+.cf-quick-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn-copy-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+  border: 1px solid rgba(56, 189, 248, 0.58);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(2, 132, 199, 0.45);
+}
+
+.btn-copy-email:hover {
+  background: linear-gradient(135deg, #38bdf8 0%, #1d4ed8 100%);
+  box-shadow: 0 8px 26px rgba(56, 189, 248, 0.6);
+  transform: translateY(-2px);
+}
+
+.btn-copy-email.copied {
+  background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+  border-color: rgba(52, 211, 153, 0.68);
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.45);
+}
+
+.btn-send-transmission,
+.btn-finale-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 9999px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  color: #e2e8f0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  cursor: pointer;
+}
+
+.btn-send-transmission:hover,
+.btn-finale-ghost:hover {
+  border-color: #38bdf8;
+  color: #ffffff;
+  background: rgba(56, 189, 248, 0.14);
+  transform: translateY(-2px);
+}
+
+/* Dual Orbital Interactive Hire Sphere */
 .cf-cta-right {
   flex-shrink: 0;
 }
 
 .hire-orb-wrapper {
   position: relative;
-  width: 176px;
-  height: 176px;
+  width: 204px;
+  height: 204px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.hire-orb-orbit-ring {
+.hire-orb-orbit-outer {
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  border: 1.5px dashed rgba(56, 189, 248, 0.45);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  border-top-color: rgba(56, 189, 248, 0.7);
+  animation: hireOrbSpinRev 14s linear infinite;
+  pointer-events: none;
+}
+
+.hire-orb-orbit-ring {
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(125, 211, 252, 0.48);
   animation: hireOrbSpin 18s linear infinite;
   pointer-events: none;
 }
@@ -124,174 +263,132 @@
   to { transform: rotate(360deg); }
 }
 
+@keyframes hireOrbSpinRev {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
 .hire-orb-button {
-  width: 142px;
-  height: 142px;
+  width: 146px;
+  height: 146px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
-  border: 1.5px solid rgba(125, 211, 252, 0.65);
+  background: radial-gradient(circle at 32% 28%, #38bdf8 0%, #0ea5e9 45%, #2563eb 100%);
+  border: 1.5px solid rgba(186, 230, 253, 0.72);
   color: #ffffff;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 5px;
   cursor: pointer;
   box-shadow:
-    0 16px 40px rgba(2, 132, 199, 0.48),
-    0 0 36px rgba(56, 189, 248, 0.32),
-    inset 0 2px 6px rgba(255, 255, 255, 0.35);
-  transition: box-shadow 0.25s ease, filter 0.25s ease;
+    0 18px 44px rgba(2, 132, 199, 0.5),
+    0 0 38px rgba(56, 189, 248, 0.35),
+    inset 0 2px 8px rgba(255, 255, 255, 0.42);
 }
 
 .hire-orb-button:hover {
-  filter: brightness(1.08);
   box-shadow:
-    0 20px 50px rgba(14, 165, 233, 0.65),
-    0 0 50px rgba(56, 189, 248, 0.55);
+    0 22px 54px rgba(14, 165, 233, 0.68),
+    0 0 56px rgba(56, 189, 248, 0.6);
+}
+
+.hire-orb-spark {
+  opacity: 0.9;
 }
 
 .hire-orb-label {
-  font-size: 0.92rem;
+  font-size: 0.94rem;
   font-weight: 800;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
 }
 
 .hire-orb-arrow {
-  font-size: 1.25rem;
-  font-weight: 800;
-  transition: transform 0.2s ease;
+  transition: transform 0.22s ease;
 }
 
 .hire-orb-button:hover .hire-orb-arrow {
   transform: translate(3px, -3px);
 }
 
-/* ==========================================================================
-   2. DIRECT TRANSMISSION BAR
-   ========================================================================== */
-.cf-transmission-band {
-  position: relative;
-  z-index: 2;
-  background: rgba(8, 17, 34, 0.85);
-  border-top: 1px solid rgba(56, 189, 248, 0.2);
-  border-bottom: 1px solid rgba(56, 189, 248, 0.16);
-}
-
-.cf-transmission-inner {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 28px 32px;
+/* Integrated Transmission Strip */
+.cf-transmission-strip {
+  padding: 22px 52px;
+  border-top: 1px solid rgba(56, 189, 248, 0.18);
+  background: rgba(2, 6, 23, 0.68);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 20px;
   flex-wrap: wrap;
 }
 
 .transmission-left {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
 }
 
 .transmission-kicker {
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 800;
   letter-spacing: 0.18em;
   color: #38bdf8;
-  text-transform: uppercase;
 }
 
 .transmission-email {
-  font-size: clamp(1.25rem, 2.5vw, 1.85rem);
+  font-size: clamp(1.1rem, 2vw, 1.55rem);
   font-weight: 700;
   color: #ffffff;
   letter-spacing: -0.02em;
-  text-decoration: none;
   transition: color 0.2s ease;
 }
 
 .transmission-email:hover {
-  color: #38bdf8;
+  color: #7dd3fc;
 }
 
-.transmission-actions {
+.cf-status-badge-group {
   display: flex;
   align-items: center;
-  gap: 12px;
   flex-wrap: wrap;
+  gap: 10px;
 }
 
-.btn-copy-email {
+.cf-loc-chip,
+.cf-github-chip {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 11px 22px;
-  border-radius: 9999px;
-  background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
-  border: 1px solid rgba(56, 189, 248, 0.55);
-  color: #ffffff;
-  font-size: 0.8rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  cursor: pointer;
-  box-shadow: 0 4px 18px rgba(2, 132, 199, 0.45);
-  transition: all 0.22s ease;
-}
-
-.btn-copy-email:hover {
-  background: linear-gradient(135deg, #0ea5e9 0%, #1d4ed8 100%);
-  box-shadow: 0 6px 24px rgba(56, 189, 248, 0.6);
-  transform: translateY(-2px);
-}
-
-.btn-copy-email.copied {
-  background: linear-gradient(135deg, #059669 0%, #10b981 100%);
-  border-color: rgba(52, 211, 153, 0.65);
-  box-shadow: 0 4px 18px rgba(16, 185, 129, 0.45);
-}
-
-.btn-send-transmission {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 11px 20px;
+  gap: 7px;
+  padding: 7px 14px;
   border-radius: 9999px;
   background: rgba(15, 23, 42, 0.85);
-  border: 1px solid rgba(56, 189, 248, 0.32);
-  color: #e2e8f0;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  cursor: pointer;
-  transition: all 0.22s ease;
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #cbd5e1;
+  transition: border-color 0.22s ease, color 0.22s ease, transform 0.22s ease;
 }
 
-.btn-send-transmission:hover {
+.cf-github-chip:hover {
   border-color: #38bdf8;
   color: #ffffff;
-  background: rgba(56, 189, 248, 0.14);
   transform: translateY(-2px);
 }
 
 /* ==========================================================================
-   3. 4-COLUMN FOOTER
+   2. 4-COLUMN COSMIC FOOTER
    ========================================================================== */
 .cf-footer-main {
-  position: relative;
-  z-index: 2;
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 52px 32px 32px;
+  padding-top: 12px;
 }
 
 .cf-footer-grid {
   display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  grid-template-columns: 1.55fr 1fr 1fr 1.1fr;
   gap: 40px;
-  padding-bottom: 42px;
-  border-bottom: 1px solid rgba(56, 189, 248, 0.12);
+  padding-bottom: 38px;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.14);
 }
 
 .cf-brand-lockup {
@@ -304,14 +401,14 @@
 
 .cf-brand-glyph {
   color: #38bdf8;
-  font-family: monospace;
+  font-family: ui-monospace, monospace;
   font-size: 1.15rem;
   font-weight: 800;
   margin-right: 4px;
 }
 
 .cf-brand-name {
-  font-size: 1.35rem;
+  font-size: 1.38rem;
   font-weight: 800;
   color: #ffffff;
 }
@@ -323,11 +420,20 @@
 }
 
 .cf-brand-bio {
-  font-size: 0.88rem;
+  font-size: 0.87rem;
   line-height: 1.65;
   color: #94a3b8;
-  max-width: 300px;
-  margin: 0;
+  max-width: 310px;
+  margin: 0 0 14px 0;
+}
+
+.cf-signature-script {
+  font-family: var(--font-script), 'Caveat', cursive;
+  font-size: 1.38rem;
+  font-weight: 600;
+  color: #7dd3fc;
+  letter-spacing: 0.02em;
+  text-shadow: 0 0 16px rgba(56, 189, 248, 0.35);
 }
 
 .cf-col-heading {
@@ -364,16 +470,10 @@
   transform: translateX(3px);
 }
 
-.cf-location-primary {
-  font-size: 0.92rem;
-  font-weight: 600;
-  color: #f1f5f9;
-  margin-bottom: 5px;
-}
-
-.cf-location-sub {
-  font-size: 0.82rem;
+.cf-focus-item {
+  font-size: 0.86rem;
   color: #94a3b8;
+  line-height: 1.45;
 }
 
 .cf-footer-bottom-bar {
@@ -394,32 +494,36 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 6px 14px;
+  padding: 7px 16px;
   border-radius: 9999px;
-  background: rgba(15, 23, 42, 0.8);
-  border: 1px solid rgba(56, 189, 248, 0.24);
-  color: #94a3b8;
+  background: rgba(15, 23, 42, 0.88);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  color: #cbd5e1;
   font-size: 0.78rem;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
-  transition: all 0.2s ease;
 }
 
 .cf-back-top-btn:hover {
   border-color: #38bdf8;
   color: #ffffff;
+  background: rgba(14, 165, 233, 0.16);
   transform: translateY(-2px);
 }
 
 /* ==========================================================================
-   4. RESPONSIVE BREAKPOINTS
+   3. RESPONSIVE BREAKPOINTS
    ========================================================================== */
 @media (max-width: 980px) {
-  .cf-cta-container {
+  .cf-cta-row {
     flex-direction: column;
     align-items: flex-start;
-    padding: 72px 24px 56px;
-    gap: 32px;
+    padding: 40px 28px 34px;
+    gap: 30px;
+  }
+
+  .cf-transmission-strip {
+    padding: 20px 28px;
   }
 
   .cf-footer-grid {
@@ -429,14 +533,14 @@
 }
 
 @media (max-width: 640px) {
-  .cf-cta-container {
-    padding: 64px 18px 48px;
+  .contact-footer-section {
+    padding: 64px 16px 28px;
   }
 
-  .cf-transmission-inner,
-  .cf-footer-main {
-    padding-left: 18px;
-    padding-right: 18px;
+  .cf-cta-row,
+  .cf-transmission-strip {
+    padding-left: 20px;
+    padding-right: 20px;
   }
 
   .cf-footer-grid {
